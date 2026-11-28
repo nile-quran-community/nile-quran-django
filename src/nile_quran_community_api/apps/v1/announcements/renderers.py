@@ -224,6 +224,9 @@ def announcement_message(announcement: Announcement) -> Message:
     )
 
 
+HANDLE = re.compile(r"(?<!\w)@(\w(?:[\w.+-]*\w)?)")
+
+
 def discord_announcement_message(announcement: Announcement) -> Message:
     """`announcement_message` adapted for Discord: handles become Discord mentions."""
 
@@ -254,8 +257,8 @@ def _discord_names(usernames: set[str]) -> dict[str, str]:
 def to_discord(text: str) -> str:
     """Swap `@{username}` handles for Discord mentions ahead of sending."""
 
-    handles = set(re.findall(r"@(\w+)", text))
+    handles = set(HANDLE.findall(text))
     if not handles:
         return text
     names = _discord_names(handles)
-    return re.sub(r"@(\w+)", lambda match: names[match[1]], text)
+    return HANDLE.sub(lambda match: names[match[1]], text)

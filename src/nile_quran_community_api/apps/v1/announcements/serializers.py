@@ -1,5 +1,3 @@
-import re
-
 from django.contrib.auth import get_user_model
 from django.utils.translation import gettext_lazy as _
 from rest_framework.serializers import (
@@ -12,10 +10,7 @@ from rest_framework.serializers import (
 
 from ..users.permissions import is_admin_user
 from .models import Announcement, AnnouncementDelivery
-
-# Members are mentioned as `@username` (see renderers). Not after a word character, so an
-# email address isn't one.
-HANDLE = re.compile(r"(?<!\w)@(\w+)")
+from .renderers import HANDLE
 
 
 class AnnouncementDeliverySerializer(ModelSerializer):
