@@ -412,6 +412,22 @@ class TestMentions:
             "ali": {"name": "علي أحمد", "username": "ali"}
         }
 
+    def test_resolves_a_username_with_a_dot(self, admin_client):
+        get_user_model().objects.create_user(
+            username="omarkhled.me",
+            email="o@example.com",
+            password="x",
+            first_name="عمر",
+            last_name="خالد",
+        )
+        announcement(content="مسؤولا الخاطرة: @omarkhled.me.")
+
+        mentions = admin_client.get("/announcements/").data["results"][0]["mentions"]
+
+        assert mentions == {
+            "omarkhled.me": {"name": "عمر خالد", "username": "omarkhled.me"}
+        }
+
     def test_the_generated_leaderboard_resolves_its_handles(self, admin_client):
         get_user_model().objects.create_user(
             username="winner",

@@ -154,6 +154,16 @@ class TestToDiscord:
 
         assert renderers.to_discord("@unlinked") == "طالب unlinked"
 
+    def test_a_username_with_dots_and_dashes_is_one_handle(self, make_student):
+        make_student("omar.k-1", 0, IN_SHAABAN, discord_id="7")
+
+        assert renderers.to_discord("@omar.k-1 و @omar.k-1.") == "<@7> و <@7>."
+
+    def test_an_email_address_is_not_a_handle(self, make_student):
+        make_student("example", 0, IN_SHAABAN, discord_id="5")
+
+        assert renderers.to_discord("team@example.com") == "team@example.com"
+
     def test_an_unknown_handle_is_left_alone(self):
         assert renderers.to_discord("@ghost") == "@ghost"
 
