@@ -224,7 +224,8 @@ def announcement_message(announcement: Announcement) -> Message:
     )
 
 
-HANDLE = re.compile(r"(?<!\w)@(\w(?:[\w.+-]*\w)?)")
+# Matches users.models.UsernameValidator; not after a word character, so emails are skipped.
+HANDLE = re.compile(r"(?<!\w)@([A-Za-z0-9](?:[A-Za-z0-9._-]*[A-Za-z0-9])?)")
 
 
 def discord_announcement_message(announcement: Announcement) -> Message:

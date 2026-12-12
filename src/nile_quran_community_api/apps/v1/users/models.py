@@ -3,6 +3,7 @@ from django.contrib.auth.validators import ASCIIUsernameValidator
 from django.core.validators import MaxValueValidator, MinValueValidator, RegexValidator
 from django.db import models
 from django.db.models.functions import Lower
+from django.utils.deconstruct import deconstructible
 from django.utils.translation import gettext_lazy as _
 from phonenumber_field.modelfields import PhoneNumberField
 
@@ -11,12 +12,20 @@ arabic_name_validator = RegexValidator(
     message=_("Only Arabic letters are allowed."),
 )
 
-username_validator = ASCIIUsernameValidator(
-    message=_(
-        "Enter a valid username. This value may contain only unaccented lowercase "
-        "a-z and uppercase A-Z letters, numbers, and @/./+/-/_ characters."
-    ),
-)
+
+@deconstructible
+class UsernameValidator(ASCIIUsernameValidator):
+    """Django's rule without `@` and `+`, starting and ending with a letter or digit, so a
+    `@username` mention never runs into the punctuation around it."""
+
+    regex = r"^[A-Za-z0-9](?:[A-Za-z0-9._-]*[A-Za-z0-9])?\Z"
+    message = _(
+        "Enter a valid username. It may contain only English letters, numbers, and the "
+        "characters . _ -, and must start and end with a letter or number."
+    )
+
+
+username_validator = UsernameValidator()
 
 
 class AcademicStatus(models.TextChoices):
