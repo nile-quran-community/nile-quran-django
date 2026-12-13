@@ -82,6 +82,34 @@ class TestUserSignup:
         created = User.objects.get(username="discorduser")
         assert created.discord_id == "123456789012345678"
 
+    @pytest.mark.parametrize("username", ["omar@nqc", "omar+1", "ali.", "-ali", "علي"])
+    def test_signup_rejects_usernames_a_mention_cant_carry(
+        self, client: APIClient, username: str
+    ):
+        payload = {
+            "email": "bad@example.com",
+            "username": username,
+            "password": "testpass123",
+            "first_name": "أحمد",
+            "last_name": "محمد",
+            "discord_id": "123456789012345678",
+        }
+        response: Response = client.post("/users/", payload, format="json")
+        assert response.status_code == status.HTTP_400_BAD_REQUEST
+        assert "username" in response.data
+
+    def test_signup_accepts_dots_dashes_and_underscores(self, client: APIClient):
+        payload = {
+            "email": "dotted@example.com",
+            "username": "omar.khaled_1-x",
+            "password": "testpass123",
+            "first_name": "أحمد",
+            "last_name": "محمد",
+            "discord_id": "123456789012345678",
+        }
+        response: Response = client.post("/users/", payload, format="json")
+        assert response.status_code == status.HTTP_201_CREATED
+
     def test_signup_requires_discord_id(self, client: APIClient):
         payload = {
             "email": "nodiscord@example.com",

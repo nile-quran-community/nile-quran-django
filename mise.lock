@@ -4,7 +4,7 @@ lockfile_version = 4
 
 [[tools.oxfmt]]
 version = "0.78.0"
-aube = { path = ".mise/locks/oxfmt/0.78.0", digest = "sha256:0da2508ef998e667c28c917c70d56e9d70b8513831de5663f0e0bdfae343bf2b" }
+aube = { path = ".mise/locks/oxfmt/0.78.0", digest = "sha256:9c7d748d74f12e07041d9a3cf72816afaede4720e38c3ee8a708438874b1bfb6" }
 backend = "npm:oxfmt"
 specifiers = ["0.78"]
 
